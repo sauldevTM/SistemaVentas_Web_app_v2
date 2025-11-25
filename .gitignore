@@ -1,0 +1,41 @@
+# --- Maven (Archivos de construcción y dependencias) ---
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# --- NetBeans (Configuraciones específicas del usuario) ---
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# --- Java (Archivos compilados y logs) ---
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+# --- Archivos de Sistema Operativo (Opcional pero recomendado) ---
+.DS_Store
+Thumbs.db
+
+# --- Archivos comprimidos o empaquetados (Generados por el build) ---
+# Nota: Si tienes jars externos que NO están en Maven, comenta la línea *.jar
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# --- Archivos de configuración de VS ---
+.vscode/
