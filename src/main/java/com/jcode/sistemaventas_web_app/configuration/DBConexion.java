@@ -1,50 +1,43 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.jcode.sistemaventas_web_app.configuration;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.util.Properties;
+import java.io.InputStream;
+import java.util.logging.Logger;
+import java.util.logging.Level;
 
-/**
- *
- * @author vicedu
- */
 public class DBConexion {
 
-    public final String url = "jdbc:mysql://localhost:3306/";
-    public final String db = "almacen?autoReconnect=true&useSSL=false";
-    public final String user = "root";
-    public final String password = "mysql123";  //colocar su password de MySQL
+    private static final Logger LOGGER = Logger.getLogger(DBConexion.class.getName());
 
     public Connection conexion() {
         Connection connection = null;
+        Properties properties = new Properties();
 
         try {
+            InputStream input = getClass().getClassLoader().getResourceAsStream("database.properties");
 
-            Class.forName("com.mysql.jdbc.Driver");
-            connection = DriverManager.getConnection(url + db, user, password);
-
-            if (connection != null) {
-                System.out.println("Connection was established");
-
+            if (input == null) {
+                LOGGER.warning("Lo siento, no se pudo encontrar el archivo database.properties");
+                return null;
             }
 
-        } catch (SQLException e) {
-            System.out.println("Erro de SQl");
+            properties.load(input);
 
-        } catch (ClassNotFoundException e) {
-            // TODO: handle exception
-            e.printStackTrace();
+            String url = properties.getProperty("db.url");
+            String user = properties.getProperty("db.user");
+            String password = properties.getProperty("db.password");
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            connection = DriverManager.getConnection(url, user, password);
+
+            LOGGER.info("Conexión establecida correctamente.");
+
         } catch (Exception e) {
-            // TODO: handle exception
-            System.out.println("Tipos de Erroes");
-        } finally {
-            return connection;
+            LOGGER.log(Level.SEVERE, "Error en la conexión", e);
         }
 
+        return connection;
     }
 }

@@ -14,7 +14,7 @@ import java.util.List;
  */
 public interface IEmployee {
 
-    public List listAll();
+    public List<Employee> listAll();
 
     public Employee listById(int id);
 

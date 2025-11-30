@@ -47,8 +47,6 @@ public class EmployeeDao implements IEmployee {
                 employee.setUser(resultSet.getString("User"));
             }
 
-            connection.close();
-
         } catch (SQLException e) {
 
         }
@@ -57,7 +55,7 @@ public class EmployeeDao implements IEmployee {
     }
 
     @Override
-    public List listAll() {
+    public List<Employee> listAll() {
 
         ArrayList<Employee> ListEmployee = new ArrayList<>();
 
@@ -81,7 +79,6 @@ public class EmployeeDao implements IEmployee {
                 ListEmployee.add(employee);
             }
 
-            connection.close();
 
         } catch (SQLException e) {
 
@@ -111,8 +108,6 @@ public class EmployeeDao implements IEmployee {
 
             preparedStatement.executeUpdate();
 
-            connection.close();
-
             resultado = true;
 
         } catch (SQLException e) {
@@ -135,8 +130,6 @@ public class EmployeeDao implements IEmployee {
 
             PreparedStatement preparedStatement = connection.prepareStatement(query);
             preparedStatement.executeUpdate();
-
-            connection.close();
 
             resultado = true;
 
@@ -172,8 +165,6 @@ public class EmployeeDao implements IEmployee {
                 employee.setUser(resultSet.getString("User"));
             }
 
-            connection.close();
-
         } catch (SQLException e) {
 
         }
@@ -202,8 +193,6 @@ public class EmployeeDao implements IEmployee {
             preparedStatement.setInt(7, employee.getId_employee());
 
             preparedStatement.executeUpdate();
-
-            connection.close();
 
             resultado = true;
 

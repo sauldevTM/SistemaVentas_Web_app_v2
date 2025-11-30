@@ -39,3 +39,6 @@ Thumbs.db
 
 # --- Archivos de configuración de VS ---
 .vscode/
+
+# --- Archivos de entorno de desarrollo ---
+database.properties
